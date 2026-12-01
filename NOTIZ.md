@@ -108,6 +108,27 @@ anklickt, löst zehn aus. Bei grossen Bestellungen also besser das Dropdown nehm
 | `MAIL_CC` | Antonia | jede Mail, im CC |
 | `MAIL_TO` | – | nur noch Rückfall, falls `MAIL_INTERN` leer ist |
 
+**Am 01.12.2026 an echten Mails überprüft, alles greift wie gebaut:**
+
+| Mail | Empfänger laut Kopfzeile |
+|---|---|
+| «Neue Bestellung», Besteller Muriel | Erol, Roberto, **Muriel**, **info@foursix.ch**, CC Antonia |
+| «Status geändert», Besteller Erol | Erol, Roberto, CC Antonia — **kein** Shopkontakt |
+
+Beide zusammen belegen alle vier Secrets und die Unterscheidung zwischen shop-relevanten Mails und
+reinen Statuswechseln.
+
+**Nicht auf den Aufrufzähler hereinfallen:** Das Supabase-Dashboard meldete für `notify-order`
+«0 invocations since last deploy» und «TOTAL INVOCATIONS 0», während die Funktion nachweislich lief
+und Mails verschickte. Der Zähler ist unbrauchbar. Im Free-Plan reichen die Logs ausserdem nur
+24 Stunden zurück – wer etwas prüfen will, prüft die Mails selbst, nicht das Dashboard.
+
+**Wer wann Post bekommt, ist eine Einstellung, kein Code:** Heute bekommt jeder nur die Bestellungen,
+bei denen er selbst Besteller ist, plus Erol und Roberto, die immer dabei sind. Sollen stattdessen alle
+sechs immer alles bekommen, kommen einfach alle sechs Adressen in `MAIL_INTERN`; `MAIL_BESTELLER` wird
+dann wirkungslos, doppelte Adressen fallen ohnehin raus. Das ist eine Änderung am Secret, ohne neuen
+Build und ohne Ausrollen.
+
 Die Namen in `MAIL_BESTELLER` müssen exakt dem Dropdown in der App entsprechen:
 `Roberto, Francis, Erol, Muriel, Rami, Joelle`. Ein Tippfehler heisst stillschweigend: Besteller
 bekommt keine Mail. Doppelte Adressen fallen raus, wer schon Empfänger ist, steht nicht nochmal im CC.
